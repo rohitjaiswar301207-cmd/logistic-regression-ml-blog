@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive beginner-friendly notebook on Logistic Regression in Machine Learning.">
+  <title>Logistic Regression | ML Study Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">∑</span><span>ML<span class="muted">/</span>NOTEBOOK</span></a><nav><a href="#learn">Learn</a><a href="#formula">Formula</a><a href="#playground">Playground</a><a href="#applications">Applications</a></nav><button id="themeBtn" class="theme-btn" aria-label="Toggle theme">☼</button></header>
+<main>
+<section class="hero">
+  <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> MACHINE LEARNING · INTERACTIVE NOTEBOOK</div>
+    <h1>Logistic<br><span>Regression</span></h1>
+    <p class="hero-lead">A simple, visual guide to predicting categories using probability — from the sigmoid curve to real-world decisions.</p>
+    <div class="hero-actions"><a class="primary-btn" href="#learn">Start learning <span>↘</span></a><a class="text-btn" href="#playground">Try the calculator →</a></div>
+    <div class="hero-meta"><span>01 / CLASSIFICATION</span><span>8 MIN READ</span><span>BEGINNER FRIENDLY</span></div>
+  </div>
+  <div class="hero-visual"><div class="visual-top"><span>MODEL OUTPUT</span><span class="live"><i></i> LIVE CONCEPT</span></div>
+    <div class="chart-label">Probability of class 1</div>
+    <svg class="sigmoid-hero" viewBox="0 0 500 300" role="img" aria-label="S-shaped sigmoid curve"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity=".3"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient></defs>
+      <g class="gridlines"><path d="M45 25H470 M45 85H470 M45 145H470 M45 205H470 M45 265H470"/><path d="M45 25V265 M151 25V265 M257 25V265 M363 25V265 M470 25V265"/></g>
+      <path class="curve-area" d="M45 260 C130 260 150 256 190 235 S230 165 257 145 S285 75 325 55 S390 30 470 30 L470 265H45Z"/>
+      <path class="curve" d="M45 260 C130 260 150 256 190 235 S230 165 257 145 S285 75 325 55 S390 30 470 30"/>
+      <path class="threshold" d="M45 145H470"/><circle cx="257" cy="145" r="6" class="curve-dot"/>
+      <g class="axis-text"><text x="14" y="30">1.0</text><text x="14" y="150">0.5</text><text x="14" y="269">0.0</text><text x="42" y="288">−6</text><text x="250" y="288">0</text><text x="460" y="288">+6</text></g>
+    </svg><div class="visual-bottom"><span>INPUT: ANY REAL NUMBER</span><strong>OUTPUT: 0 → 1</strong></div>
+  </div>
+</section>
+<div class="stats"><div><strong>01</strong><span>CORE TASK</span><small>Classification</small></div><div><strong>0–1</strong><span>PROBABILITY</span><small>Bounded output</small></div><div><strong>σ(z)</strong><span>KEY FUNCTION</span><small>Sigmoid</small></div><div><strong>0.5</strong><span>COMMON CUTOFF</span><small>Decision threshold</small></div></div>
+<section id="learn" class="content-section">
+  <div class="section-kicker">01 — THE BASICS</div><h2>What is Logistic Regression?</h2>
+  <p class="section-intro">Logistic Regression is a supervised machine learning algorithm used mainly for <b>classification</b>. It estimates the probability that an input belongs to a particular class.</p>
+  <div class="two-cards"><article class="info-card accent-card"><span class="card-index">01 / IDEA</span><h3>Think in probabilities</h3><p>Instead of predicting any number, the model estimates a probability between 0 and 1. For example, it may estimate a 0.82 probability that an email is spam.</p><div class="prob-bar"><span style="width:82%"></span></div><div class="bar-caption"><span>0 · NOT SPAM</span><b>82% SPAM</b></div></article>
+  <article class="info-card"><span class="card-index">02 / DECISION</span><h3>Turn probability into a class</h3><p>A threshold converts probability into a category. With a threshold of 0.5, values at or above 0.5 are assigned to class 1.</p><div class="decision"><div><small>0.23</small><b>CLASS 0</b></div><div class="decision-line"></div><div><small>0.81</small><b>CLASS 1</b></div></div></article></div>
+  <h3 class="subheading">Types of Logistic Regression</h3><div class="type-grid"><article><span>01</span><h4>Binary</h4><p>Predicts one of two classes, such as pass/fail or spam/not spam.</p></article><article><span>02</span><h4>Multinomial</h4><p>Predicts one class from three or more unordered categories.</p></article><article><span>03</span><h4>Ordinal</h4><p>Predicts categories that have a meaningful order, such as low, medium, high.</p></article></div>
+</section>
+<section id="formula" class="formula-section"><div class="section-kicker">02 — THE MATHEMATICS</div><h2>The Sigmoid Function</h2><p class="section-intro">The model first calculates a linear score, then passes it through the sigmoid function to convert that score into a probability.</p>
+<div class="formula-box"><div class="formula-main">σ(z) = <span>1</span> / (1 + e<sup>−z</sup>)</div><div class="formula-notes"><span><b>z</b> = b₀ + b₁x₁ + b₂x₂ + …</span><span><b>e</b> = Euler's number</span><span><b>σ(z)</b> = predicted probability</span></div></div>
+<div class="steps"><div><b>01</b><div><h4>Calculate the linear score</h4><p>Multiply each feature by its learned coefficient and add the intercept.</p></div></div><div><b>02</b><div><h4>Apply the sigmoid</h4><p>Transform the score into a probability between 0 and 1.</p></div></div><div><b>03</b><div><h4>Choose a class</h4><p>Compare the probability with a selected threshold to make a prediction.</p></div></div></div>
+</section>
+<section id="playground" class="content-section playground-section"><div class="section-kicker">03 — EXPERIMENT</div><h2>Try the prediction calculator</h2><p class="section-intro">Move the input score and threshold. Watch how the probability and predicted class change.</p>
+<div class="playground"><div class="controls"><label for="score">Input score <output id="scoreOut">1.0</output></label><input id="score" type="range" min="-8" max="8" step=".1" value="1"><div class="range-labels"><span>−8</span><span>0</span><span>+8</span></div><label for="threshold">Decision threshold <output id="thresholdOut">0.50</output></label><input id="threshold" type="range" min=".1" max=".9" step=".01" value=".5"><div class="range-labels"><span>0.10</span><span>0.50</span><span>0.90</span></div><button id="resetBtn" class="reset-btn">↺ Reset values</button></div>
+<div class="result-panel"><span class="result-label">PREDICTED PROBABILITY</span><div class="prob-number" id="probNumber">73.1<span>%</span></div><div class="meter"><span id="meterFill"></span><i id="thresholdMark"></i></div><div class="result-divider"></div><span class="result-label">MODEL CLASSIFICATION</span><div id="classResult" class="class-result positive">CLASS 1 <span>●</span></div><p id="resultExplanation">Probability is above the threshold, so the model predicts class 1.</p></div></div>
+<div class="note"><b>Note:</b> This is a learning simulator using a single score and the sigmoid function. It is not a model trained on a real dataset.</div>
+</section>
+<section id="applications" class="content-section applications-section"><div class="section-kicker">04 — IN THE REAL WORLD</div><h2>Where is it used?</h2><div class="application-grid"><article><span>✉</span><h3>Email filtering</h3><p>Classifies messages as spam or not spam.</p></article><article><span>🏦</span><h3>Credit risk</h3><p>Estimates the probability of loan default.</p></article><article><span>🛒</span><h3>Customer analytics</h3><p>Predicts whether a customer may purchase a product.</p></article><article><span>🏥</span><h3>Healthcare research</h3><p>Supports classification tasks using relevant patient features.</p></article></div>
+</section>
+<section class="content-section conclusion"><div class="section-kicker">05 — QUICK RECAP</div><h2>Remember the essentials.</h2><ul><li>Logistic Regression is primarily used for classification.</li><li>The sigmoid function maps a score to a probability from 0 to 1.</li><li>A threshold converts the probability into a class label.</li><li>It is interpretable and useful for many binary classification tasks.</li></ul><div class="end-tag">END OF NOTEBOOK <span>✳</span></div></section>
+</main><footer><a class="brand" href="#"><span class="brand-mark">∑</span><span>ML<span class="muted">/</span>NOTEBOOK</span></a><span>LEARN · EXPERIMENT · UNDERSTAND</span><span>LOGISTIC REGRESSION</span></footer>
+<script src="script.js"></script></body></html>
